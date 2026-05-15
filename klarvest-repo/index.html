@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klarvest – Deine Zukunft. Klar gedacht.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFFFFF;
+    --dark: #0D2B4E;
+    --gold: #1565C0;
+    --sage: #5B8AC5;
+    --muted: #5A7A99;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    cursor: none;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.4rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(21,101,192,0.1);
+    transition: all .3s;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    letter-spacing: -.02em;
+    color: var(--dark);
+  }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    text-decoration: none; color: var(--muted);
+    font-size: .875rem; letter-spacing: .06em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta {
+    background: #1976D2; color: #FFFFFF !important;
+    padding: .55rem 1.4rem; border-radius: 2rem;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: #1565C0 !important; color: #FFFFFF !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 70vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+    background: #F0F4F8;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 4rem 4rem 6rem;
+    position: relative; z-index: 2;
+  }
+
+  .eyebrow {
+    font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: .7rem;
+  }
+  .eyebrow::before {
+    content: ''; display: block; width: 2rem; height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    margin-bottom: 1.8rem;
+  }
+  h1 em {
+    font-style: italic; color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.75;
+    color: var(--muted); max-width: 32ch;
+    margin-bottom: 2.8rem;
+  }
+
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--dark); color: var(--cream);
+    padding: .9rem 2.2rem; border-radius: 3rem;
+    text-decoration: none; font-size: .9rem; letter-spacing: .04em;
+    transition: all .25s; border: 2px solid var(--dark);
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+
+  .btn-outline {
+    border: 2px solid var(--dark); color: var(--dark);
+    padding: .9rem 2.2rem; border-radius: 3rem;
+    text-decoration: none; font-size: .9rem; letter-spacing: .04em;
+    transition: all .25s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+
+  .hero-image-wrap {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-visual {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #1565C0 0%, #1976D2 40%, #2196F3 100%);
+    position: relative; overflow: hidden;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    width: 55vw; height: 55vw;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    top: -10%; left: -5%;
+    animation: rotate 25s linear infinite;
+  }
+  .hero-visual::after {
+    content: '';
+    position: absolute;
+    width: 40vw; height: 40vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    bottom: 5%; right: 5%;
+  }
+
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem; left: 3rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; z-index: 10;
+  }
+  .stat {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 1rem; padding: 1.2rem 1.5rem;
+    color: #FFFFFF;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: #FFFFFF;
+    display: block; margin-bottom: .2rem;
+  }
+  .stat-label { font-size: .78rem; opacity: .7; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* Floating card */
+  .hero-card {
+    position: absolute; top: 2.5rem; right: 2.5rem;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 1.2rem; padding: 1.4rem 1.8rem;
+    color: #FFFFFF; z-index: 10;
+    animation: floatCard 4s ease-in-out infinite;
+    max-width: 320px;
+  }
+  .hero-card-label { font-size: .72rem; letter-spacing: .12em; opacity: .6; margin-bottom: .5rem; }
+  .hero-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: #FFFFFF;
+  }
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed; z-index: 9999; pointer-events: none;
+    width: .6rem; height: .6rem; border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    transform: translate(-50%,-50%);
+    transition: transform .1s, width .3s, height .3s;
+  }
+  .cursor-ring {
+    position: fixed; z-index: 9998; pointer-events: none;
+    width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.5);
+    transform: translate(-50%,-50%);
+    transition: left .18s ease, top .18s ease, width .3s, height .3s, opacity .3s;
+  }
+
+  /* ── HERO ORB + GRID ── */
+  .orb {
+    position: absolute;
+    width: 70vw; height: 70vw; border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%,
+      rgba(255,255,255,0.12) 0%,
+      rgba(255,255,255,0.04) 40%,
+      transparent 70%);
+    animation: orbPulse 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes orbPulse {
+    0%,100% { transform: scale(1) rotate(0deg); }
+    50%      { transform: scale(1.08) rotate(180deg); }
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  }
+  .hero-grid-lines::before {
+    content: ''; position: absolute;
+    top: 0; left: 50%; bottom: 0; width: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .hero-grid-lines::after {
+    content: ''; position: absolute;
+    left: 0; top: 50%; right: 0; height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .ticker-wrap {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 28rem; text-align: center; z-index: 3;
+  }
+  .ticker-label {
+    font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: .8rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .ticker-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 5.5rem; font-weight: 300; line-height: 1;
+    color: #FFFFFF;
+  }
+  .ticker-unit { font-size: 2rem; color: rgba(255,255,255,0.7); vertical-align: super; }
+  .ticker-sub { font-size: .75rem; color: rgba(255,255,255,0.6); letter-spacing: .1em; margin-top: .6rem; font-family: 'DM Sans', sans-serif; }
+  /* Cursor interaction glow */
+  .hero-right .glow {
+    position: absolute; width: 20rem; height: 20rem; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+    pointer-events: none; z-index: 2;
+    transform: translate(-50%,-50%);
+    transition: left .15s ease, top .15s ease;
+  }
+
+  /* ── HERO ANIMATED STATS ── */
+  .hero-stats-animated {
+    position: absolute; bottom: 3rem; left: 3rem;
+    z-index: 10; min-width: 260px;
+  }
+  .hero-stat-slide {
+    display: none; flex-direction: column;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 1.2rem; padding: 1.5rem 2rem;
+    color: white;
+    animation: statFadeIn .6s ease forwards;
+  }
+  .hero-stat-slide.active { display: flex; }
+  @keyframes statFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .stat-num-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; color: #FFFFFF;
+    line-height: 1; margin-bottom: .3rem;
+  }
+  .stat-label-big {
+    font-size: .8rem; opacity: .75;
+    letter-spacing: .1em; text-transform: uppercase;
+  }
+  .hero-stat-dots {
+    display: flex; gap: .5rem; margin-top: .9rem; padding-left: .2rem;
+  }
+  .hero-dot {
+    width: .5rem; height: .5rem; border-radius: 50%;
+    background: rgba(255,255,255,0.3); transition: all .3s; cursor: pointer;
+  }
+  .hero-dot.active { background: white; width: 1.4rem; border-radius: .3rem; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 6rem; }
+  .section-label {
+    font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .7rem;
+  }
+  .section-label::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--gold); }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    letter-spacing: -.02em; line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── PILLARS ── */
+  .pillars { background: var(--white); }
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+  .pillar {
+    padding: 2.5rem;
+    border: 1px solid rgba(26,26,24,0.08);
+    border-radius: 1.5rem;
+    transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+  .pillar::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .pillar:hover { box-shadow: 0 20px 60px rgba(26,26,24,.06); transform: translateY(-4px); }
+  .pillar:hover::before { transform: scaleX(1); }
+  .pillar-icon {
+    width: 3rem; height: 3rem; border-radius: .8rem;
+    background: rgba(201,168,76,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.5rem;
+  }
+  .pillar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; margin-bottom: .8rem;
+  }
+  .pillar p { color: var(--muted); font-size: .92rem; line-height: 1.7; }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
+  .about-text h2 { margin-bottom: 1.5rem; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; font-size: .97rem; }
+  .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .feature-line {
+    display: flex; align-items: center; gap: 1rem;
+    padding: .8rem 0; border-bottom: 1px solid rgba(26,26,24,0.06);
+  }
+  .feature-dot {
+    width: .5rem; height: .5rem; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .feature-line span { font-size: .92rem; color: var(--dark); }
+
+  .about-visual {
+    background: var(--dark);
+    border-radius: 2rem; padding: 3rem;
+    position: relative; overflow: hidden;
+    min-height: 380px;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute; width: 20rem; height: 20rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    bottom: -4rem; right: -4rem;
+  }
+  .quote-card {
+    background: rgba(245,241,234,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 1.2rem; padding: 2rem;
+    color: var(--cream); position: relative; z-index: 2;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; line-height: .8;
+    color: var(--gold); opacity: .4;
+    margin-bottom: .5rem; display: block;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.1rem;
+    line-height: 1.6; margin-bottom: 1.5rem;
+  }
+  .quote-author { font-size: .8rem; opacity: .5; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* ── TEAM / KARRIERE ── */
+  .karriere { background: linear-gradient(160deg, #1565C0 0%, #1976D2 50%, #2196F3 100%); color: var(--white); }
+  .karriere .section-label { color: var(--gold); }
+  .karriere h2 { color: var(--cream); margin-bottom: 1rem; }
+  .karriere-sub { color: rgba(253,252,249,.5); max-width: 48ch; margin-bottom: 4rem; line-height: 1.7; }
+
+  .karriere-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .karriere-card {
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 1.5rem; padding: 2rem;
+    transition: all .3s; cursor: pointer;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+  }
+  .karriere-card:hover {
+    background: rgba(255,255,255,0.22);
+    border-color: rgba(255,255,255,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  }
+  .karriere-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: #FFFFFF;
+    margin-bottom: .7rem;
+  }
+  .karriere-card p { color: rgba(255,255,255,0.75); font-size: .88rem; line-height: 1.65; }
+  .karriere-card .arrow {
+    display: inline-block; margin-top: 1.5rem;
+    color: rgba(255,255,255,0.9); font-size: .85rem;
+    letter-spacing: .06em;
+  }
+
+  /* ── TEAM ── */
+  .team-section { background: var(--white); }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .team-card {
+    border: 1px solid rgba(21,101,192,0.1);
+    border-radius: 1.5rem; overflow: hidden;
+    transition: all .3s; cursor: pointer;
+    background: white;
+  }
+  .team-card:hover { box-shadow: 0 20px 60px rgba(21,101,192,0.12); transform: translateY(-4px); }
+  .team-card-photo {
+    width: 100%; height: 320px; object-fit: cover; object-position: center 20%;
+    display: block; background: #f0f4f8;
+  }
+  .team-card-photo-placeholder {
+    width: 100%; height: 220px;
+    background: linear-gradient(135deg, #1565C0, #2196F3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; color: white;
+  }
+  .team-card-body { padding: 1.5rem; }
+  .team-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--dark); margin-bottom: .2rem;
+  }
+  .team-card-title { font-size: .82rem; color: var(--muted); margin-bottom: .8rem; }
+  .team-card-stars { color: #FFD700; font-size: .9rem; margin-bottom: .3rem; }
+  .team-card-rating { font-size: .78rem; color: var(--muted); margin-bottom: 1rem; }
+  .team-card-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+  .team-card-tag {
+    background: #E8F0FE; color: #1565C0;
+    border-radius: 2rem; padding: .2rem .7rem; font-size: .72rem;
+  }
+  .team-card-btn {
+    display: block; width: 100%; text-align: center;
+    background: #1565C0; color: white;
+    border: none; border-radius: 2rem; padding: .7rem;
+    font-family: 'DM Sans', sans-serif; font-size: .88rem;
+    cursor: pointer; transition: background .2s;
+  }
+  .team-card-btn:hover { background: #2196F3; }
+  .team-add-card {
+    border: 2px dashed rgba(21,101,192,0.2);
+    border-radius: 1.5rem; padding: 2rem;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; min-height: 380px;
+    color: var(--muted); gap: 1rem;
+    transition: all .3s; cursor: default;
+  }
+  .team-add-card:hover { border-color: #1565C0; color: #1565C0; }
+  .team-add-icon { font-size: 2.5rem; opacity: .4; }
+  .team-add-card p { font-size: .88rem; line-height: 1.6; }
+
+  /* ── PROFIL MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 500;
+    background: rgba(13,43,78,0.6); backdrop-filter: blur(6px);
+    align-items: flex-start; justify-content: center;
+    overflow-y: auto; padding: 2rem 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 1.5rem;
+    width: 100%; max-width: 1100px;
+    box-shadow: 0 40px 100px rgba(13,43,78,0.25);
+    overflow: hidden; position: relative;
+    margin: auto;
+  }
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.2rem; z-index: 10;
+    background: rgba(255,255,255,0.9); border: none; border-radius: 50%;
+    width: 2.4rem; height: 2.4rem; font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all .2s;
+  }
+  .modal-close:hover { background: #E8F0FE; color: #1565C0; }
+  .modal-hero {
+    background: linear-gradient(150deg, #1565C0 0%, #1976D2 45%, #2196F3 100%);
+    padding: 2.5rem 3rem;
+    display: grid; grid-template-columns: 140px 1fr auto;
+    gap: 2rem; align-items: center;
+  }
+  .modal-photo {
+    width: 130px; height: 130px; border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.5);
+    object-fit: cover; object-position: center top;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .modal-info { color: white; }
+  .modal-badge {
+    display: inline-block; background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25); border-radius: 2rem;
+    padding: .2rem .8rem; font-size: .7rem; letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: .7rem; color: rgba(255,255,255,0.85);
+  }
+  .modal-name { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: .2rem; }
+  .modal-title { font-size: .9rem; opacity: .75; margin-bottom: .7rem; }
+  .modal-stars { color: #FFD700; font-size: 1rem; margin-bottom: .7rem; }
+  .modal-stars span { font-size: .82rem; opacity: .8; color: white; }
+  .modal-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .modal-tag { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); border-radius: 2rem; padding: .2rem .75rem; font-size: .74rem; color: rgba(255,255,255,0.9); }
+  .modal-cta-box {
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 1rem;
+    padding: 1.2rem 1.5rem; color: white; text-align: center; min-width: 170px;
+  }
+  .modal-cta-box p { font-size: .78rem; opacity: .7; margin-bottom: .8rem; }
+  .modal-btn-book { display: block; background: white; color: #1565C0; border: none; border-radius: 2rem; padding: .65rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: .85rem; font-weight: 500; cursor: pointer; transition: all .2s; text-decoration: none; margin-bottom: .5rem; }
+  .modal-btn-book:hover { background: #E8F0FE; }
+  .modal-btn-tel { display: block; background: transparent; color: white; border: 1px solid rgba(255,255,255,0.35); border-radius: 2rem; padding: .65rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: .85rem; cursor: pointer; transition: all .2s; text-decoration: none; }
+  .modal-btn-tel:hover { background: rgba(255,255,255,0.1); }
+
+  .modal-body {
+    display: grid; grid-template-columns: 1fr 340px;
+    gap: 2.5rem; padding: 2.5rem 3rem;
+  }
+  .modal-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: .8rem; margin-bottom: 2rem; }
+  .modal-stat { background: #E8F0FE; border-radius: .8rem; padding: 1rem; text-align: center; }
+  .modal-stat .n { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #1565C0; display: block; }
+  .modal-stat .l { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+  .modal-about { background: #F5F7FA; border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .modal-about p { color: var(--muted); font-size: .9rem; line-height: 1.75; margin-bottom: .8rem; }
+  .modal-about p:last-child { margin-bottom: 0; }
+  .modal-specs { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .modal-spec { background: white; border: 1px solid rgba(21,101,192,0.1); border-radius: .7rem; padding: .8rem 1rem; }
+  .modal-spec-icon { font-size: 1rem; margin-bottom: .2rem; }
+  .modal-spec-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .modal-spec-val { font-size: .85rem; color: var(--dark); font-weight: 500; }
+
+  .modal-reviews-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 1rem; color: var(--dark); }
+  .modal-overall { background: #F5F7FA; border-radius: .8rem; padding: 1rem 1.2rem; display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .modal-big-rating { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #1565C0; line-height: 1; }
+  .modal-rating-detail .stars { color: #FFD700; font-size: 1rem; display: block; }
+  .modal-rating-detail small { color: var(--muted); font-size: .75rem; }
+  .modal-pe-link { margin-left: auto; background: #E8F0FE; color: #1565C0; border-radius: .6rem; padding: .5rem .9rem; font-size: .75rem; text-decoration: none; text-align: center; line-height: 1.4; flex-shrink: 0; transition: all .2s; }
+  .modal-pe-link:hover { background: #1565C0; color: white; }
+  .modal-review { background: white; border: 1px solid rgba(21,101,192,0.1); border-radius: 1rem; padding: 1.2rem; margin-bottom: .8rem; }
+  .modal-review-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .6rem; }
+  .modal-reviewer { display: flex; align-items: center; gap: .7rem; }
+  .modal-avatar { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: linear-gradient(135deg,#1565C0,#2196F3); display: flex; align-items: center; justify-content: center; color: white; font-size: .8rem; font-weight: 600; flex-shrink: 0; }
+  .modal-rname { font-weight: 500; font-size: .88rem; }
+  .modal-rdate { font-size: .7rem; color: var(--muted); }
+  .modal-rstars { color: #FFD700; font-size: .88rem; }
+  .modal-rtext { color: var(--muted); font-size: .84rem; line-height: 1.6; }
+  .modal-rtag { display: inline-block; margin-top: .6rem; background: #E8F0FE; color: #1565C0; border-radius: 2rem; padding: .15rem .65rem; font-size: .68rem; }
+  .modal-more-btn { display: block; width: 100%; background: #E8F0FE; color: #1565C0; border: none; border-radius: 2rem; padding: .65rem; font-family: 'DM Sans', sans-serif; font-size: .85rem; cursor: pointer; transition: all .2s; text-align: center; text-decoration: none; margin-bottom: 1.5rem; }
+  .modal-more-btn:hover { background: #1565C0; color: white; }
+
+  /* booking inside modal */
+  .modal-booking-card { background: white; border: 1px solid rgba(21,101,192,0.12); border-radius: 1.2rem; overflow: hidden; box-shadow: 0 10px 40px rgba(21,101,192,0.1); }
+  .modal-booking-header { background: linear-gradient(135deg,#1565C0,#2196F3); padding: 1.2rem 1.5rem; color: white; }
+  .modal-booking-header h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: .2rem; }
+  .modal-booking-header p { font-size: .78rem; opacity: .8; }
+  .modal-booking-body { padding: 1.2rem; }
+  .m-meeting-types { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.2rem; }
+  .m-meeting-type { display: flex; align-items: center; gap: .7rem; border: 1.5px solid rgba(21,101,192,0.15); border-radius: .7rem; padding: .65rem .85rem; cursor: pointer; transition: all .2s; background: white; }
+  .m-meeting-type:hover,.m-meeting-type.active { border-color: #1565C0; background: #E8F0FE; }
+  .m-meeting-type-icon { font-size: 1rem; }
+  .m-meeting-type-name { font-size: .84rem; font-weight: 500; color: var(--dark); }
+  .m-meeting-type-dur { font-size: .7rem; color: var(--muted); }
+  .m-meeting-check { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid rgba(21,101,192,0.3); margin-left: auto; display: flex; align-items: center; justify-content: center; font-size: .58rem; color: white; transition: all .2s; }
+  .m-meeting-type.active .m-meeting-check { background: #1565C0; border-color: #1565C0; }
+  .m-meeting-type.active .m-meeting-check::after { content: '✓'; }
+  .m-calendly-btn { display: block; width: 100%; background: linear-gradient(135deg,#1565C0,#2196F3); color: white; border: none; border-radius: 2rem; padding: .85rem; font-family: 'DM Sans', sans-serif; font-size: .88rem; cursor: pointer; transition: opacity .2s; text-align: center; text-decoration: none; margin-bottom: .75rem; }
+  .m-calendly-btn:hover { opacity: .9; }
+  .m-divider { text-align: center; color: var(--muted); font-size: .75rem; margin: .75rem 0; position: relative; }
+  .m-divider::before,.m-divider::after { content: ''; position: absolute; top: 50%; width: 36%; height: 1px; background: rgba(21,101,192,0.12); }
+  .m-divider::before { left: 0; } .m-divider::after { right: 0; }
+  .m-cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; }
+  .m-cal-month { font-weight: 500; font-size: .88rem; color: var(--dark); }
+  .m-cal-nav { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 1rem; padding: .15rem .45rem; border-radius: .35rem; transition: all .2s; }
+  .m-cal-nav:hover { color: #1565C0; background: #E8F0FE; }
+  .m-cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: .12rem; }
+  .m-cal-day-name { text-align: center; font-size: .62rem; color: var(--muted); padding: .22rem 0; text-transform: uppercase; }
+  .m-cal-day { text-align: center; padding: .38rem .1rem; border-radius: .38rem; font-size: .78rem; cursor: pointer; transition: all .2s; color: var(--dark); }
+  .m-cal-day:hover:not(.empty):not(.past) { background: #E8F0FE; color: #1565C0; }
+  .m-cal-day.selected { background: #1565C0; color: white !important; }
+  .m-cal-day.today { font-weight: 600; color: #1565C0; }
+  .m-cal-day.past { color: #ccc; cursor: default; }
+  .m-cal-day.empty { cursor: default; }
+  .m-cal-day.has-slots::after { content: ''; display: block; width: .25rem; height: .25rem; border-radius: 50%; background: #2196F3; margin: .08rem auto 0; }
+  .m-cal-day.selected::after { background: rgba(255,255,255,0.6); }
+  .m-slots { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin: .8rem 0; }
+  .m-slot { border: 1.5px solid rgba(21,101,192,0.2); border-radius: .5rem; padding: .45rem; text-align: center; font-size: .78rem; cursor: pointer; transition: all .2s; color: var(--dark); background: white; }
+  .m-slot:hover { border-color: #1565C0; color: #1565C0; background: #E8F0FE; }
+  .m-slot.selected { background: #1565C0; color: white; border-color: #1565C0; }
+  .m-slot.booked { background: #F5F7FA; color: #ccc; cursor: default; border-color: transparent; }
+  .m-btn-confirm { background: linear-gradient(135deg,#1565C0,#2196F3); color: white; border: none; border-radius: 2rem; padding: .8rem; font-family: 'DM Sans', sans-serif; font-size: .88rem; cursor: pointer; transition: opacity .2s; width: 100%; margin-top: .6rem; }
+  .m-btn-confirm:hover { opacity: .9; }
+  .m-btn-confirm:disabled { opacity: .35; cursor: default; }
+  .m-booking-summary { background: #E8F0FE; border-radius: .65rem; padding: .7rem .85rem; margin-bottom: .8rem; font-size: .8rem; color: var(--dark); display: none; }
+  .m-booking-summary.show { display: block; }
+  .m-booking-summary strong { color: #1565C0; }
+  .m-form { display: none; flex-direction: column; gap: .65rem; }
+  .m-form.show { display: flex; }
+  .m-form input, .m-form textarea { border: 1.5px solid rgba(21,101,192,0.15); border-radius: .55rem; padding: .6rem .85rem; font-family: 'DM Sans', sans-serif; font-size: .84rem; color: var(--dark); outline: none; transition: border .2s; width: 100%; }
+  .m-form input:focus, .m-form textarea:focus { border-color: #1565C0; }
+  .m-form textarea { resize: none; height: 58px; }
+  .m-form-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: .15rem; display: block; }
+  .m-back-btn { background: none; border: none; color: var(--muted); font-size: .78rem; cursor: pointer; width: 100%; text-align: center; padding: .35rem; }
+  .m-success { text-align: center; padding: 1.5rem 1rem; display: none; }
+  .m-success.show { display: block; }
+  .m-success-icon { font-size: 2.5rem; margin-bottom: .7rem; }
+  .m-success h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: .4rem; }
+  .m-success p { color: var(--muted); font-size: .82rem; line-height: 1.55; }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    max-width: 680px; margin: 0 auto; text-align: center;
+  }
+  .contact-wrap h2 { margin-bottom: 1rem; }
+  .contact-wrap p { color: var(--muted); margin-bottom: 3rem; line-height: 1.7; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; text-align: left; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  label { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  input, textarea, select {
+    background: var(--white);
+    border: 1.5px solid rgba(26,26,24,0.12);
+    border-radius: .75rem; padding: .9rem 1.1rem;
+    font-family: 'DM Sans', sans-serif; font-size: .95rem;
+    color: var(--dark); transition: border .2s; outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+  textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--dark); color: var(--cream);
+    border: none; border-radius: 3rem;
+    padding: 1.1rem 3rem; font-family: 'DM Sans', sans-serif;
+    font-size: .95rem; cursor: pointer;
+    transition: background .2s; letter-spacing: .04em;
+    align-self: center; margin-top: .5rem;
+  }
+  .form-submit:hover { background: var(--gold); color: var(--dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(253,252,249,.4);
+    padding: 3rem 6rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .82rem; letter-spacing: .04em;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--cream);
+  }
+  .footer-logo span { color: var(--gold); }
+  footer a { color: rgba(253,252,249,.4); text-decoration: none; transition: color .2s; }
+  footer a:hover { color: var(--gold); }
+  .footer-links { display: flex; gap: 2rem; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s, transform .7s;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── CHAT BOT ── */
+  .bot-trigger {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    background: var(--gold); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(201,168,76,.4);
+    font-size: 1.4rem; transition: transform .2s;
+  }
+  .bot-trigger:hover { transform: scale(1.08); }
+
+  .bot-window {
+    position: fixed; bottom: 6rem; right: 2rem; z-index: 199;
+    width: 340px; background: var(--white);
+    border-radius: 1.5rem; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(26,26,24,.18);
+    border: 1px solid rgba(201,168,76,.2);
+    display: none; flex-direction: column;
+  }
+  .bot-window.open { display: flex; }
+  .bot-header {
+    background: var(--dark); padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .bot-avatar {
+    width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    background: var(--gold); display: flex; align-items: center; justify-content: center;
+    font-size: .9rem; font-weight: 700; color: var(--dark);
+  }
+  .bot-info { flex: 1; }
+  .bot-name { color: var(--cream); font-size: .9rem; font-weight: 500; }
+  .bot-status { font-size: .72rem; color: var(--sage); display: flex; align-items: center; gap: .3rem; }
+  .bot-status::before { content: '●'; font-size: .5rem; }
+  .bot-messages {
+    flex: 1; padding: 1.2rem; display: flex; flex-direction: column;
+    gap: .8rem; max-height: 280px; overflow-y: auto; min-height: 180px;
+  }
+  .bot-bubble {
+    max-width: 82%; padding: .75rem 1rem; border-radius: 1rem;
+    font-size: .88rem; line-height: 1.55;
+  }
+  .bot-bubble.bot { background: rgba(201,168,76,.1); color: var(--dark); align-self: flex-start; border-radius: 0 1rem 1rem 1rem; }
+  .bot-bubble.user { background: var(--dark); color: var(--cream); align-self: flex-end; border-radius: 1rem 0 1rem 1rem; }
+  .bot-input-row {
+    padding: .8rem; border-top: 1px solid rgba(26,26,24,.06);
+    display: flex; gap: .5rem;
+  }
+  .bot-input {
+    flex: 1; border: 1.5px solid rgba(26,26,24,.12);
+    border-radius: 2rem; padding: .55rem 1rem;
+    font-size: .88rem; font-family: 'DM Sans', sans-serif;
+    outline: none; background: var(--cream);
+  }
+  .bot-input:focus { border-color: var(--gold); }
+  .bot-send {
+    background: var(--gold); border: none; border-radius: 50%;
+    width: 2.3rem; height: 2.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem; transition: transform .15s;
+  }
+  .bot-send:hover { transform: scale(1.08); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { min-height: 50vw; }
+    section { padding: 5rem 2rem; }
+    .pillars-grid, .karriere-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 2rem; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Klar<span>vest</span></div>
+  <ul>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#ueber-uns">Über uns</a></li>
+    <li><a href="#karriere">Karriere</a></li>
+    <li><a href="#berater" class="nav-cta">Gespräch anfragen</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Ganzheitliche Finanzberatung</div>
+    <h1>Deine Zukunft.<br><em>Klar</em> gedacht.</h1>
+    <p class="hero-sub">Wir begleiten Menschen auf dem Weg zu finanzieller Klarheit — modern, unabhängig und auf Augenhöhe. Keine Floskeln. Kein Blatt vor den Mund.</p>
+    <div class="btn-group">
+      <a href="#kontakt" class="btn-primary">Kostenlos beraten lassen</a>
+      <a href="#leistungen" class="btn-outline">Mehr erfahren</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-wrap">
+      <div class="hero-visual">
+        <div class="glow" style="opacity:0;left:50%;top:50%"></div>
+        <div class="hero-grid-lines"></div>
+        <div class="orb"></div>
+        <div class="ticker-wrap">
+          <div class="ticker-label">Ø Wirtschaftlicher Gesamtvorteil</div>
+          <div class="ticker-value" id="tickerVal"><span class="ticker-unit">€</span><span id="countNum">0</span></div>
+          <div class="ticker-value-suffix" style="font-family:'Playfair Display',serif;font-size:2rem;color:rgba(255,255,255,0.7);letter-spacing:.05em;margin-top:-.3rem">p.a.</div>
+          <div class="ticker-sub">Dokumentierter Gesamtvorteil unserer Mandanten</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-label">Unser Versprechen</div>
+          <div class="hero-card-title">Mehr Geld · Mehr Zeit · Mehr Sicherheit ✦</div>
+        </div>
+        <div class="hero-stats-animated" id="heroStats">
+          <div class="hero-stat-slide active">
+            <span class="stat-num-big">15+</span>
+            <span class="stat-label-big">Jahre Erfahrung</span>
+          </div>
+          <div class="hero-stat-slide">
+            <span class="stat-num-big">300+</span>
+            <span class="stat-label-big">Zufriedene Familien</span>
+          </div>
+          <div class="hero-stat-slide">
+            <span class="stat-num-big">2.649€</span>
+            <span class="stat-label-big">∅ Mandantenvorteil</span>
+          </div>
+          <div class="hero-stat-slide">
+            <span class="stat-num-big">100%</span>
+            <span class="stat-label-big">Unabhängig & ungebunden</span>
+          </div>
+          <div class="hero-stat-dots">
+            <span class="hero-dot active"></span>
+            <span class="hero-dot"></span>
+            <span class="hero-dot"></span>
+            <span class="hero-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars" id="leistungen">
+  <div class="section-label fade-up">Leistungen</div>
+  <h2 class="fade-up">Was wir für dich tun.</h2>
+  <div class="pillars-grid">
+    <div class="pillar fade-up">
+      <div class="pillar-icon">🏠</div>
+      <h3>Absicherung & Familie</h3>
+      <p>Biometrie, Berufsunfähigkeit, Risikoleben — wir schauen, was du wirklich brauchst, ohne Overload.</p>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-icon">📈</div>
+      <h3>Vermögen & Vorsorge</h3>
+      <p>ETF-Sparpläne, Basisrente, betriebliche Altersvorsorge. Zukunft aufbauen mit Plan.</p>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-icon">🚗</div>
+      <h3>Sach & Alltag</h3>
+      <p>Kfz, Haftpflicht, Hausrat — unkompliziert optimiert. Kein unnötiger Schnickschnack.</p>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-icon">💼</div>
+      <h3>Selbstständige & Gewerbe</h3>
+      <p>Für alle, die unternehmerisch denken. Von der Gründung bis zur Geschäftsabsicherung.</p>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-icon">🎓</div>
+      <h3>Berufsstart & Studium</h3>
+      <p>Junger Einstieg, smarte Basis. Wir holen dich dort ab, wo du gerade stehst.</p>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-icon">🔄</div>
+      <h3>Bestandscheck & Optimierung</h3>
+      <p>Hast du schon Verträge? Wir schauen drüber — kostenlos, ehrlich, ohne Verkaufsdruck.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="ueber-uns">
+  <div class="about">
+    <div class="about-text fade-up">
+      <div class="section-label">Über uns</div>
+      <h2>Menschen beraten, nicht Produkte verkaufen.</h2>
+      <p>Wir sind ein Team selbstständiger Berater unter dem Dach der Telis Finanz AG — einer der größten Allfinanzvertriebe Deutschlands. Das gibt uns Zugang zu hunderten Anbietern, ohne dass wir an einen gebunden sind.</p>
+      <p>Was uns antreibt: echte Gespräche. Kein Skript, kein Druck. Wir hören zu und denken mit.</p>
+      <div class="about-features">
+        <div class="feature-line"><div class="feature-dot"></div><span>Zugang zu 200+ Produktpartnern</span></div>
+        <div class="feature-line"><div class="feature-dot"></div><span>Regionale Beratung, digitaler Service</span></div>
+        <div class="feature-line"><div class="feature-dot"></div><span>IDD-zertifiziert & vollständig reguliert</span></div>
+        <div class="feature-line"><div class="feature-dot"></div><span>Bewertungen auf Proven Expert & Google</span></div>
+      </div>
+    </div>
+    <div class="about-visual fade-up">
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <div class="quote-text">Finanzberatung muss sich nicht anfühlen wie ein Arztbesuch. Sie kann sich anfühlen wie ein ehrliches Gespräch mit jemandem, der dir wirklich zuhört.</div>
+        <div class="quote-author">Florian Finger · Gründer, Klarvest</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KARRIERE -->
+<section class="karriere" id="karriere">
+  <div class="section-label">Team & Karriere</div>
+  <h2 class="fade-up">Werde Teil von etwas Besserem.</h2>
+  <p class="karriere-sub fade-up">Du willst selbstständig sein, aber nicht allein? Bei uns hast du Rückhalt, Struktur und ein Team, das dich weiterbringt — ohne Ellbogen-Mentalität.</p>
+  <div class="karriere-grid">
+    <div class="karriere-card fade-up">
+      <h3>Quereinsteiger</h3>
+      <p>Keine Erfahrung in der Finanzbranche? Kein Problem. Wir begleiten dich durch die Lizenzierung und den Aufbau deines Bestands.</p>
+      <span class="arrow">Mehr erfahren →</span>
+    </div>
+    <div class="karriere-card fade-up">
+      <h3>Erfahrene Berater</h3>
+      <p>Du hast schon Erfahrung, aber willst mehr Freiheit? Wir bieten echte Unabhängigkeit mit professioneller Infrastruktur.</p>
+      <span class="arrow">Mehr erfahren →</span>
+    </div>
+    <div class="karriere-card fade-up">
+      <h3>Teamaufbau & Führung</h3>
+      <p>Du denkst in Strukturen? Baue dein eigenes Team unter unserem Dach auf — mit passivem Einkommensmodell.</p>
+      <span class="arrow">Mehr erfahren →</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="berater">
+  <div class="section-label fade-up">Unser Team</div>
+  <h2 class="fade-up">Die Menschen hinter Klarvest.</h2>
+  <div class="team-grid">
+
+    <!-- FLORIAN CARD -->
+    <div class="team-card fade-up" onclick="openModal()">
+      <img class="team-card-photo" src="assets/florian.jpg" alt="Florian Füngers">
+      <div class="team-card-body">
+        <div class="team-card-name">Florian Füngers</div>
+        <div class="team-card-title">Unternehmensberater für den privaten Haushalt</div>
+        <div class="team-card-stars">★★★★★</div>
+        <div class="team-card-rating">4,92 · 84 Bewertungen · ProvenExpert</div>
+        <div class="team-card-tags">
+          <span class="team-card-tag">Altersvorsorge</span>
+          <span class="team-card-tag">Vermögensaufbau</span>
+          <span class="team-card-tag">Absicherung</span>
+          <span class="team-card-tag">Immobilien</span>
+        </div>
+        <button class="team-card-btn">Profil & Termin ansehen →</button>
+      </div>
+    </div>
+
+    <!-- PLACEHOLDER SLOTS -->
+    <div class="team-card fade-up" onclick="openModalAlex()">
+      <img class="team-card-photo" src="assets/alexander.jpg" alt="Alexander Lischer">
+      <div class="team-card-body">
+        <div class="team-card-name">Alexander Lischer</div>
+        <div class="team-card-title">Finanzkonzepte · Baufinanzierung · Gewerbe</div>
+        <div class="team-card-stars">★★★★★</div>
+        <div class="team-card-rating">5,0 · 26 Bewertungen · ProvenExpert</div>
+        <div class="team-card-tags">
+          <span class="team-card-tag">Vermögensaufbau</span>
+          <span class="team-card-tag">Baufinanzierung</span>
+          <span class="team-card-tag">Gewerbe</span>
+          <span class="team-card-tag">bAV</span>
+        </div>
+        <button class="team-card-btn">Profil & Termin ansehen →</button>
+      </div>
+    </div>
+
+    <div class="team-card fade-up" onclick="openModalMoritz()">
+      <img class="team-card-photo" src="assets/moritz.png" alt="Moritz Koch" style="object-position:center 15%">
+      <div class="team-card-body">
+        <div style="display:inline-block;background:#E8F0FE;color:#1565C0;border-radius:2rem;padding:.2rem .75rem;font-size:.72rem;margin-bottom:.6rem;">✦ Azubi · Investment</div>
+        <div class="team-card-name">Moritz Koch</div>
+        <div class="team-card-title">Auszubildender · Schwerpunkt Investment & Kapitalanlage</div>
+        <div class="team-card-stars" style="color:#1565C0;font-size:.85rem;margin:.5rem 0 .3rem">🎓 In Ausbildung bei Klarvest</div>
+        <div class="team-card-tags">
+          <span class="team-card-tag">Investment</span>
+          <span class="team-card-tag">Kapitalanlage</span>
+          <span class="team-card-tag">Vermögensaufbau</span>
+        </div>
+        <button class="team-card-btn">Profil ansehen →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MORITZ MODAL -->
+<div class="modal-overlay" id="moritzModal" onclick="if(event.target===this)closeModalMoritz()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModalMoritz()">✕</button>
+    <div class="modal-hero">
+      <img class="modal-photo" src="assets/moritz.png" alt="Moritz Koch" style="object-position:center 15%">
+      <div class="modal-info">
+        <div class="modal-badge">🎓 Azubi · Investment</div>
+        <div class="modal-name">Moritz Koch</div>
+        <div class="modal-title">Auszubildender · Schwerpunkt Investment & Kapitalanlage · Klarvest</div>
+        <div class="modal-stars" style="font-size:.9rem;opacity:.85">Nachwuchstalent mit Hintergrund aus der Investmentwelt</div>
+        <div class="modal-tags" style="margin-top:.8rem">
+          <span class="modal-tag">Investment</span>
+          <span class="modal-tag">Kapitalanlage</span>
+          <span class="modal-tag">Vermögensaufbau</span>
+          <span class="modal-tag">Finanzplanung</span>
+        </div>
+      </div>
+      <div class="modal-cta-box">
+        <p>Fragen? Meld dich!</p>
+        <a href="#kontakt" onclick="closeModalMoritz()" class="modal-btn-book">✉ Kontakt aufnehmen</a>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="modal-stats">
+          <div class="modal-stat"><span class="n">🎓</span><span class="l">In Ausbildung</span></div>
+          <div class="modal-stat"><span class="n">📈</span><span class="l">Investment</span></div>
+          <div class="modal-stat"><span class="n">💡</span><span class="l">Frische Ideen</span></div>
+          <div class="modal-stat"><span class="n">🤝</span><span class="l">Teamplayer</span></div>
+        </div>
+        <div class="modal-about">
+          <p>Moritz Koch ist unser Nachwuchstalent bei Klarvest — mit einem klaren Fokus auf Investment und Kapitalanlage. Er bringt frischen Wind aus der Investmentwelt mit und lernt bei uns das Handwerk der ganzheitlichen Finanzberatung von Grund auf.</p>
+          <p>Sein Hintergrund im Investment-Bereich macht ihn zum idealen Ansprechpartner für alle, die sich für Kapitalmarkt, ETFs und Vermögensaufbau interessieren — besonders für jüngere Mandanten, die gerade mit dem Thema starten.</p>
+          <p>Moritz ist Teil unseres Teams und unterstützt bei Beratungen, Analysen und der Vorbereitung von Finanzkonzepten. Die Zukunft der Beratung — schon heute dabei.</p>
+        </div>
+        <div class="modal-specs">
+          <div class="modal-spec"><div class="modal-spec-icon">📍</div><div class="modal-spec-label">Standort</div><div class="modal-spec-val">Hamburg / Region</div></div>
+          <div class="modal-spec"><div class="modal-spec-icon">🎓</div><div class="modal-spec-label">Status</div><div class="modal-spec-val">Auszubildender</div></div>
+          <div class="modal-spec"><div class="modal-spec-icon">📈</div><div class="modal-spec-label">Schwerpunkt</div><div class="modal-spec-val">Investment & Anlage</div></div>
+          <div class="modal-spec"><div class="modal-spec-icon">🤝</div><div class="modal-spec-label">Beratung</div><div class="modal-spec-val">Unter Begleitung</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="modal-booking-card">
+          <div class="modal-booking-header">
+            <h3>💬 Interesse geweckt?</h3>
+            <p>Schreib uns — wir melden uns</p>
+          </div>
+          <div class="modal-booking-body" style="padding:1.5rem;text-align:center">
+            <p style="color:var(--muted);font-size:.88rem;line-height:1.6;margin-bottom:1.5rem">Moritz ist noch in Ausbildung. Für Terminbuchungen wende dich direkt an Florian oder Alexander — oder schreib uns einfach kurz.</p>
+            <a href="mailto:florian.fuengers@telis-finanz.de" class="m-calendly-btn">✉ Team kontaktieren</a>
+            <div style="margin-top:1rem">
+              <a href="javascript:void(0)" onclick="closeModalMoritz();openModal()" style="color:#1565C0;font-size:.85rem;text-decoration:none;display:block;margin-bottom:.5rem">→ Zu Florian Füngers</a>
+              <a href="javascript:void(0)" onclick="closeModalMoritz();openModalAlex()" style="color:#1565C0;font-size:.85rem;text-decoration:none;display:block">→ Zu Alexander Lischer</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALEXANDER MODAL -->
+<div class="modal-overlay" id="alexModal" onclick="if(event.target===this)closeModalAlex()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModalAlex()">✕</button>
+    <div class="modal-hero">
+      <img class="modal-photo" src="assets/alexander.jpg" alt="Alexander Lischer" style="object-position:center 20%">
+      <div class="modal-info">
+        <div class="modal-badge">✦ Klarvest Berater</div>
+        <div class="modal-name">Alexander Lischer</div>
+        <div class="modal-title">Finanzkonzepte · Baufinanzierung · Gewerbekunden · Telis Finanz AG</div>
+        <div class="modal-stars">★★★★★ <span>5,0 von 5 · 26 Bewertungen · 100% Empfehlungen</span></div>
+        <div class="modal-tags">
+          <span class="modal-tag">Vermögensaufbau</span>
+          <span class="modal-tag">Baufinanzierung</span>
+          <span class="modal-tag">Berufsunfähigkeit</span>
+          <span class="modal-tag">Gewerbekunden</span>
+          <span class="modal-tag">bAV</span>
+          <span class="modal-tag">Kostenoptimierung</span>
+        </div>
+      </div>
+      <div class="modal-cta-box">
+        <p>Kostenloses Erstgespräch</p>
+        <a href="https://calendly.com/lischer-finanz/kennenlerngesprach-15-minuten-telefonisch" target="_blank" class="modal-btn-book">📅 Termin buchen</a>
+        <a href="tel:+4917621731592" class="modal-btn-tel"><span style="color:#22C55E;font-size:1em;">📞</span> +49 176 21731592</a>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="modal-stats">
+          <div class="modal-stat"><span class="n">20+</span><span class="l">Jahre Erfahrung</span></div>
+          <div class="modal-stat"><span class="n">26</span><span class="l">Bewertungen</span></div>
+          <div class="modal-stat"><span class="n">5,0</span><span class="l">Bewertung</span></div>
+          <div class="modal-stat"><span class="n">100%</span><span class="l">Empfehlungen</span></div>
+        </div>
+        <div class="modal-about">
+          <p>Du möchtest aus Steuern langfristig Vermögen aufbauen, deinen Lebensstandard im Alter sichern und gleichzeitig deine Familie rundum absichern – zum besten Preis-Leistungs-Verhältnis? Genau dabei begleite ich dich.</p>
+          <p>Als zertifizierter Berater für Gewerbekunden und betriebliche Krankenversicherung kenne ich die Herausforderungen sowohl im privaten als auch im geschäftlichen Bereich. Seit fast zwei Jahrzehnten bin ich mit voller Leidenschaft in der Finanzberatung tätig.</p>
+          <p>Mein Ziel: echte Mehrwerte schaffen — messbare Ergebnisse, nachvollziehbare Strategien und das gute Gefühl, ideal aufgestellt zu sein.</p>
+        </div>
+        <div class="modal-specs">
+          <div class="modal-spec"><div class="modal-spec-icon">📍</div><div class="modal-spec-label">Standort</div><div class="modal-spec-val">Haßloch / Pfalz</div></div>
+          <div class="modal-spec"><div class="modal-spec-icon">📞</div><div class="modal-spec-label">Telefon</div><div class="modal-spec-val">+49 176 21731592</div></div>
+          <div class="modal-spec"><div class="modal-spec-icon">🎓</div><div class="modal-spec-label">Zertifizierung</div><div class="modal-spec-val">Gewerbe & bKV</div></div>
+          <div class="modal-spec"><div class="modal-spec-icon">🤝</div><div class="modal-spec-label">Beratung</div><div class="modal-spec-val">Vor Ort & Online</div></div>
+        </div>
+        <div style="margin-top:2rem">
+          <div class="modal-reviews-title">Kundenstimmen</div>
+          <div class="modal-overall">
+            <div class="modal-big-rating">5,0</div>
+            <div class="modal-rating-detail">
+              <span class="stars">★★★★★</span>
+              <div style="font-size:.85rem;color:var(--dark);">Sehr Gut · 26 Bewertungen</div>
+              <small>26× Fünf Sterne · 100% Empfehlungen</small>
+            </div>
+            <a href="https://www.provenexpert.com/de-de/alexander-lischer/" target="_blank" class="modal-pe-link">Alle auf<br>ProvenExpert →</a>
+          </div>
+          <div class="modal-review">
+            <div class="modal-review-top"><div class="modal-reviewer"><div class="modal-avatar">KD</div><div><div class="modal-rname">Kunde D.</div><div class="modal-rdate">2025</div></div></div><div class="modal-rstars">★★★★★</div></div>
+            <div class="modal-rtext">Transparente Vermögensplanung, sinnvolle Absicherung und regelmäßige Optimierung — alles aus einer Hand. Alexander nimmt sich wirklich Zeit und erklärt alles verständlich.</div>
+            <span class="modal-rtag">Ganzheitliche Beratung</span>
+          </div>
+          <div class="modal-review">
+            <div class="modal-review-top"><div class="modal-reviewer"><div class="modal-avatar">GK</div><div><div class="modal-rname">Gewerbekunde</div><div class="modal-rdate">2025</div></div></div><div class="modal-rstars">★★★★★</div></div>
+            <div class="modal-rtext">Als Selbstständiger hatte ich komplexe Anforderungen. Alexander hat schnell verstanden, wo die Prioritäten liegen, und eine maßgeschneiderte Lösung entwickelt. Sehr professionell!</div>
+            <span class="modal-rtag">Gewerbeberatung</span>
+          </div>
+          <a href="https://www.provenexpert.com/de-de/alexander-lischer/" target="_blank" class="modal-more-btn">Alle 26 Bewertungen auf ProvenExpert →</a>
+        </div>
+      </div>
+      <div>
+        <div class="modal-booking-card">
+          <div class="modal-booking-header">
+            <h3>📅 Termin vereinbaren</h3>
+            <p>Kostenlos & unverbindlich</p>
+          </div>
+          <div class="modal-booking-body">
+            <a href="https://calendly.com/lischer-finanz/kennenlerngesprach-15-minuten-telefonisch" target="_blank" class="m-calendly-btn" style="margin-top:.5rem">📅 Direkt bei Calendly buchen</a>
+            <div style="text-align:center;margin-top:1rem;color:var(--muted);font-size:.82rem">oder schreib direkt:</div>
+            <a href="mailto:alexander.lischer@telis-finanz.de" style="display:block;text-align:center;margin-top:.6rem;color:#1565C0;font-size:.88rem">alexander.lischer@telis-finanz.de</a>
+            <a href="tel:+4963249114760" style="display:block;text-align:center;margin-top:.4rem;color:#1565C0;font-size:.88rem">+49 6324 9114760</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFIL MODAL -->
+<div class="modal-overlay" id="profileModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div class="modal-hero">
+      <img class="modal-photo" src="assets/florian.jpg" alt="Florian Füngers">
+      <div class="modal-info">
+        <div class="modal-badge">✦ Klarvest Berater</div>
+        <div class="modal-name">Florian Füngers</div>
+        <div class="modal-title">Unternehmensberater für den privaten Haushalt · Telis Finanz AG</div>
+        <div class="modal-stars">★★★★★ <span>4,92 von 5 · 84 Bewertungen auf ProvenExpert</span></div>
+        <div class="modal-tags">
+          <span class="modal-tag">Altersvorsorge</span>
+          <span class="modal-tag">Vermögensaufbau</span>
+          <span class="modal-tag">Berufsunfähigkeit</span>
+          <span class="modal-tag">Absicherung</span>
+          <span class="modal-tag">Immobilien</span>
+          <span class="modal-tag">Kostenoptimierung</span>
+        </div>
+      </div>
+      <div class="modal-cta-box">
+        <p>Kostenloses Erstgespräch</p>
+        <a href="https://calendly.com/florian-fuengers/kennenlerngespraech" target="_blank" class="modal-btn-book">📅 Termin buchen</a>
+        <a href="tel:+491625733340" class="modal-btn-tel"><span style="color:#22C55E;font-size:1em;">📞</span> +49 162 5733340</a>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="modal-stats">
+          <div class="modal-stat"><span class="n">10+</span><span class="l">Jahre Erfahrung</span></div>
+          <div class="modal-stat"><span class="n">124+</span><span class="l">Haushalte</span></div>
+          <div class="modal-stat"><span class="n">2.649€</span><span class="l">∅ Vorteil</span></div>
+          <div class="modal-stat"><span class="n">100%</span><span class="l">Empfehlungen</span></div>
+        </div>
+
+        <div class="modal-about">
+          <p>Aus Steuern Vermögen aufbauen, den Lebensstandard im Alter halten, Familie und sich selbst zum besten Preis-Leistungs-Verhältnis absichern — das alles gibt es bei mir aus einer Hand.</p>
+          <p>Mit über 10 Jahren Erfahrung am Finanzmarkt und einem Hintergrund in Immobilienmanagement & Projektmanagement erstelle ich individuelle Vermögensstrategien — ohne Standardlösungen, ohne Druck.</p>
+          <p>Ich berate vor Ort in Bargteheide/Hamburg und digital — ganz so, wie es für dich am besten passt.</p>
+        </div>
+        <div class="modal-specs">
+          <div class="modal-spec"><div class="modal-spec-icon">📍</div><div class="modal-spec-label">Standort</div><div class="modal-spec-val">Bargteheide / Hamburg</div></div>
+          <div class="modal-spec"><div class="modal-spec-icon">📞</div><div class="modal-spec-label">Telefon</div><div class="modal-spec-val">+49 162 5733340</div></div>
+          <div class="modal-spec"><div class="modal-spec-icon">🎓</div><div class="modal-spec-label">Zulassung</div><div class="modal-spec-val">§34d & §34f GewO</div></div>
+          <div class="modal-spec"><div class="modal-spec-icon">🤝</div><div class="modal-spec-label">Beratung</div><div class="modal-spec-val">Vor Ort & Online</div></div>
+        </div>
+
+        <div style="margin-top:2rem">
+          <div class="modal-reviews-title">Kundenstimmen</div>
+          <div class="modal-overall">
+            <div class="modal-big-rating">4,92</div>
+            <div class="modal-rating-detail">
+              <span class="stars">★★★★★</span>
+              <div style="font-size:.85rem;color:var(--dark);">Sehr Gut · 84 Bewertungen</div>
+              <small>80× Fünf Sterne · 100% Empfehlungen</small>
+            </div>
+            <a href="https://www.provenexpert.com/florian-fuengers-telis-finanz/" target="_blank" class="modal-pe-link">Alle auf<br>ProvenExpert →</a>
+          </div>
+
+          <div class="modal-review">
+            <div class="modal-review-top"><div class="modal-reviewer"><div class="modal-avatar">TA</div><div><div class="modal-rname">Tom A.</div><div class="modal-rdate">April 2026</div></div></div><div class="modal-rstars">★★★★★</div></div>
+            <div class="modal-rtext">Florian schafft es mit seiner sympathischen Art, mich für die Thematik zu begeistern — kombiniert mit einer kompetenten und professionellen Beratung. Ich freue mich sehr, jemanden wie Florian gefunden zu haben.</div>
+            <span class="modal-rtag">Ganzheitliche Beratung</span>
+          </div>
+          <div class="modal-review">
+            <div class="modal-review-top"><div class="modal-reviewer"><div class="modal-avatar">MK</div><div><div class="modal-rname">Moritz K.</div><div class="modal-rdate">Mai 2025</div></div></div><div class="modal-rstars">★★★★★</div></div>
+            <div class="modal-rtext">Florian erklärt supergut und setzt einen nicht unter Druck. Er hat extrem gute Lösungsansätze für ein effizientes, persönliches Finanzkonzept.</div>
+            <span class="modal-rtag">Vermögensaufbau</span>
+          </div>
+          <div class="modal-review">
+            <div class="modal-review-top"><div class="modal-reviewer"><div class="modal-avatar">LK</div><div><div class="modal-rname">Leon K.</div><div class="modal-rdate">August 2025</div></div></div><div class="modal-rstars">★★★★★</div></div>
+            <div class="modal-rtext">Keine Standardlösungen, sondern ein individueller Plan, der zu meinen Zielen passt. Ich habe großes Vertrauen gewonnen und fühle mich bestens betreut. Uneingeschränkt empfehlenswert!</div>
+            <span class="modal-rtag">Individuelle Strategie</span>
+          </div>
+          <a href="https://www.provenexpert.com/florian-fuengers-telis-finanz/" target="_blank" class="modal-more-btn">Alle 84 Bewertungen auf ProvenExpert →</a>
+        </div>
+      </div>
+
+      <!-- BOOKING IN MODAL -->
+      <div>
+        <div class="modal-booking-card">
+          <div class="modal-booking-header">
+            <h3>📅 Termin vereinbaren</h3>
+            <p>Kostenlos & unverbindlich</p>
+          </div>
+          <div class="modal-booking-body">
+            <div id="mStep1">
+              <a href="https://calendly.com/florian-fuengers/kennenlerngespraech" target="_blank" class="m-calendly-btn" style="margin-bottom:1rem"><span style="color:#22C55E;">📞</span> Kostenloses Erstgespräch · 15 Min · Telefonisch</a>
+              <div class="m-divider">oder Datum wählen</div>
+              <div class="m-cal-header">
+                <button class="m-cal-nav" onclick="mChangeMonth(-1)">‹</button>
+                <div class="m-cal-month" id="mCalMonth"></div>
+                <button class="m-cal-nav" onclick="mChangeMonth(1)">›</button>
+              </div>
+              <div class="m-cal-grid" id="mCalGrid"></div>
+              <div id="mSlotsWrap" style="display:none">
+                <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:.8rem 0 .5rem" id="mSlotsLabel">Uhrzeit wählen</div>
+                <div class="m-slots" id="mSlotsGrid"></div>
+              </div>
+              <button class="m-btn-confirm" id="mBtnNext" onclick="mGoStep2()" disabled>Weiter →</button>
+            </div>
+            <div id="mStep2" style="display:none">
+              <div class="m-booking-summary" id="mSummary"></div>
+              <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.8rem">Kontaktdaten</div>
+              <div class="m-form show">
+                <div><span class="m-form-label">Name</span><input id="mName" placeholder="Max Mustermann"></div>
+                <div><span class="m-form-label">E-Mail</span><input id="mEmail" type="email" placeholder="max@beispiel.de"></div>
+                <div><span class="m-form-label">Telefon (optional)</span><input id="mPhone" type="tel" placeholder="+49 ..."></div>
+                <div><span class="m-form-label">Thema (optional)</span><textarea id="mTopic" placeholder="z.B. Altersvorsorge, BU…"></textarea></div>
+                <button class="m-btn-confirm" onclick="mConfirm()">✓ Termin anfragen</button>
+                <button class="m-back-btn" onclick="mGoStep1()">← Zurück</button>
+              </div>
+            </div>
+            <div class="m-success" id="mSuccess">
+              <div class="m-success-icon">🎉</div>
+              <h3>Anfrage gesendet!</h3>
+              <p id="mSuccessText">Florian meldet sich innerhalb von 24 Stunden.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Klar<span>vest</span></div>
+  <div class="footer-links">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="#">Erstinformation</a>
+  </div>
+  <div>© 2025 Klarvest · Ein Betrieb der Telis Finanz AG</div>
+</footer>
+
+<!-- CHATBOT -->
+<button class="bot-trigger" onclick="toggleBot()">💬</button>
+<div class="bot-window" id="botWindow">
+  <div class="bot-header">
+    <div class="bot-avatar">K</div>
+    <div class="bot-info">
+      <div class="bot-name">Klarvest Assistent</div>
+      <div class="bot-status">Online – antwortet sofort</div>
+    </div>
+  </div>
+  <div class="bot-messages" id="botMessages">
+    <div class="bot-bubble bot">Hallo! 👋 Schön, dass du da bist. Was kann ich für dich tun? Hast du Fragen zur Beratung oder zu einer Karriere bei uns?</div>
+  </div>
+  <div class="bot-input-row">
+    <input class="bot-input" id="botInput" placeholder="Schreib etwas..." onkeydown="if(event.key==='Enter') sendBot()">
+    <button class="bot-send" onclick="sendBot()">➤</button>
+  </div>
+</div>
+
+<script>
+
+
+function openModalMoritz() {
+  document.getElementById('moritzModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModalMoritz() {
+  document.getElementById('moritzModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function openModalAlex() {
+  document.getElementById('alexModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModalAlex() {
+  document.getElementById('alexModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+
+// ── CUSTOM CURSOR ──
+const cursorDot  = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursorDot.style.left = mx + 'px';
+  cursorDot.style.top  = my + 'px';
+  // Move glow inside hero-right
+  const heroRight = document.querySelector('.hero-right');
+  const glow = document.querySelector('.glow');
+  if (heroRight && glow) {
+    const rect = heroRight.getBoundingClientRect();
+    if (mx >= rect.left && mx <= rect.right && my >= rect.top && my <= rect.bottom) {
+      glow.style.left = (mx - rect.left) + 'px';
+      glow.style.top  = (my - rect.top)  + 'px';
+      glow.style.opacity = '1';
+    } else {
+      glow.style.opacity = '0';
+    }
+  }
+});
+function animRing() {
+  rx += (mx - rx) * .12; ry += (my - ry) * .12;
+  cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursorDot.style.transform = 'translate(-50%,-50%) scale(3)'; cursorRing.style.opacity = '0'; });
+  el.addEventListener('mouseleave', () => { cursorDot.style.transform = 'translate(-50%,-50%) scale(1)'; cursorRing.style.opacity = '1'; });
+});
+
+
+// ── COUNT-UP ANIMATION ──
+(function() {
+  const el = document.getElementById('countNum');
+  if (!el) return;
+  const target = 4032;
+  const duration = 2200;
+  const startDelay = 600;
+  let started = false;
+
+  function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+
+  function startCount() {
+    if (started) return;
+    started = true;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const value = Math.floor(easeOutExpo(progress) * target);
+      el.textContent = value.toLocaleString('de-DE');
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = target.toLocaleString('de-DE');
+    }
+    setTimeout(() => requestAnimationFrame(update), startDelay);
+  }
+
+  // Start when hero-right is visible
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { startCount(); obs.disconnect(); }
+  }, { threshold: 0.3 });
+  const heroRight = document.querySelector('.hero-right');
+  if (heroRight) obs.observe(heroRight);
+  else startCount();
+})();
+
+// ── MODAL ──
+function openModal() {
+  document.getElementById('profileModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  mRenderCal();
+}
+function closeModal() {
+  document.getElementById('profileModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('profileModal')) closeModal();
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+// ── MODAL BOOKING ──
+let mType='Kennenlern-Gespräch (online)', mDate=null, mTime=null;
+let mMonth=new Date().getMonth(), mYear=new Date().getFullYear();
+const mSlots={1:['09:00','10:00','11:00','14:00','15:00','16:00'],2:['09:00','10:00','11:00','14:00','15:00'],3:['09:00','10:30','14:00','15:30'],4:['09:00','10:00','11:00','14:00','15:00','16:00'],5:['09:00','10:00','11:00','12:00']};
+const MTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+function mSelType(el,t){document.querySelectorAll('.m-meeting-type').forEach(e=>e.classList.remove('active'));el.classList.add('active');mType=t;}
+function mFmt(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function mFmtD(s){const[y,m,d]=s.split('-');return`${d}.${m}.${y}`;}
+
+function mRenderCal(){
+  document.getElementById('mCalMonth').textContent=`${MTHS[mMonth]} ${mYear}`;
+  const g=document.getElementById('mCalGrid'); g.innerHTML='';
+  ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(d=>{const e=document.createElement('div');e.className='m-cal-day-name';e.textContent=d;g.appendChild(e);});
+  const first=new Date(mYear,mMonth,1);
+  let off=first.getDay()-1; if(off<0)off=6;
+  for(let i=0;i<off;i++){const e=document.createElement('div');e.className='m-cal-day empty';g.appendChild(e);}
+  const days=new Date(mYear,mMonth+1,0).getDate();
+  const today=new Date();today.setHours(0,0,0,0);
+  for(let d=1;d<=days;d++){
+    const date=new Date(mYear,mMonth,d);
+    const el=document.createElement('div');el.className='m-cal-day';el.textContent=d;
+    const dow=date.getDay();
+    if(date<today||dow===0||dow===6){el.classList.add('past');}
+    else{
+      el.classList.add('has-slots');
+      if(date.toDateString()===today.toDateString())el.classList.add('today');
+      const ds=mFmt(date);
+      if(mDate===ds)el.classList.add('selected');
+      el.onclick=()=>mPickDate(date,el);
+    }
+    g.appendChild(el);
+  }
+}
+function mPickDate(date,el){
+  document.querySelectorAll('.m-cal-day').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');mDate=mFmt(date);mTime=null;
+  const dow=date.getDay();
+  const wrap=document.getElementById('mSlotsWrap');wrap.style.display='block';
+  document.getElementById('mSlotsLabel').textContent=`Uhrzeit für ${mFmtD(mDate)}`;
+  const grid=document.getElementById('mSlotsGrid');grid.innerHTML='';
+  const s=mSlots[dow===0?7:dow]||[];
+  s.forEach(t=>{const e=document.createElement('div');e.className='m-slot';e.textContent=t+' Uhr';e.onclick=()=>mPickTime(t,e);grid.appendChild(e);});
+  mCheckBtn();
+}
+function mPickTime(t,el){document.querySelectorAll('.m-slot').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');mTime=t;mCheckBtn();}
+function mCheckBtn(){const b=document.getElementById('mBtnNext');b.disabled=!(mDate&&mTime);}
+function mChangeMonth(d){mMonth+=d;if(mMonth>11){mMonth=0;mYear++;}if(mMonth<0){mMonth=11;mYear--;}mRenderCal();}
+function mGoStep2(){document.getElementById('mStep1').style.display='none';document.getElementById('mStep2').style.display='block';const s=document.getElementById('mSummary');s.classList.add('show');s.innerHTML=`<strong>${mType}</strong><br>📅 ${mFmtD(mDate)} · ⏰ ${mTime} Uhr`;}
+function mGoStep1(){document.getElementById('mStep2').style.display='none';document.getElementById('mStep1').style.display='block';}
+function mConfirm(){
+  const n=document.getElementById('mName').value.trim(),e=document.getElementById('mEmail').value.trim();
+  if(!n||!e){alert('Bitte Name und E-Mail angeben.');return;}
+  document.getElementById('mStep2').style.display='none';
+  const s=document.getElementById('mSuccess');s.classList.add('show');
+  document.getElementById('mSuccessText').textContent=`Hallo ${n.split(' ')[0]}! Anfrage für „${mType}" am ${mFmtD(mDate)} um ${mTime} Uhr wurde gesendet.`;
+}
+
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ── Bot toggle ──
+function toggleBot() {
+  document.getElementById('botWindow').classList.toggle('open');
+}
+
+// ── Simple bot responses ──
+const botResponses = {
+  default: "Danke für deine Nachricht! Unser Team meldet sich innerhalb von 24 Stunden bei dir. Du kannst uns auch direkt über das Kontaktformular erreichen.",
+  rente: "Die Altersvorsorge ist eines unserer Hauptthemen! Ob Basisrente, Riester oder ETF-Sparplan — wir finden gemeinsam die beste Lösung für dich. Soll ich einen Termin für ein kostenloses Gespräch vorschlagen?",
+  karriere: "Super, dass du dich für eine Karriere bei uns interessierst! Wir begleiten sowohl Quereinsteiger als auch erfahrene Berater. Am besten schreib uns kurz über das Kontaktformular — Florian meldet sich persönlich bei dir.",
+  kfz: "Kfz-Versicherung ist ein Klassiker — aber oft gibt es deutlich bessere Konditionen als du aktuell hast. Wir machen gerne einen kostenfreien Vergleich für dich!",
+  kontakt: "Du erreichst uns am schnellsten über das Kontaktformular weiter oben auf der Seite. Alternativ hier direkt antworten — wir sind fast immer erreichbar 😊"
+};
+
+function sendBot() {
+  const input = document.getElementById('botInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const messages = document.getElementById('botMessages');
+
+  // User bubble
+  const userBubble = document.createElement('div');
+  userBubble.className = 'bot-bubble user';
+  userBubble.textContent = msg;
+  messages.appendChild(userBubble);
+  input.value = '';
+
+  // Bot response
+  setTimeout(() => {
+    const lower = msg.toLowerCase();
+    let response = botResponses.default;
+    if (lower.includes('rente') || lower.includes('vorsorge') || lower.includes('alters')) response = botResponses.rente;
+    else if (lower.includes('karriere') || lower.includes('job') || lower.includes('arbeit') || lower.includes('berater')) response = botResponses.karriere;
+    else if (lower.includes('kfz') || lower.includes('auto') || lower.includes('fahrzeug')) response = botResponses.kfz;
+    else if (lower.includes('kontakt') || lower.includes('email') || lower.includes('anruf') || lower.includes('termin')) response = botResponses.kontakt;
+
+    const botBubble = document.createElement('div');
+    botBubble.className = 'bot-bubble bot';
+    botBubble.textContent = response;
+    messages.appendChild(botBubble);
+    messages.scrollTop = messages.scrollHeight;
+  }, 700);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+</body>
+</html>
