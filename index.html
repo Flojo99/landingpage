@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Klarvest – Ganzheitliche Finanzberatung in Bargteheide & Hamburg. Altersvorsorge, Vermögensaufbau, Absicherung. Unabhängig, transparent, auf Augenhöhe.">
 <title>Klarvest – Deine Zukunft. Klar gedacht.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -62,7 +63,7 @@
 
   /* ── HERO ── */
   .hero {
-    min-height: 70vh;
+    min-height: 100vh;
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding-top: 5rem;
@@ -205,14 +206,14 @@
   .cursor {
     position: fixed; z-index: 9999; pointer-events: none;
     width: .6rem; height: .6rem; border-radius: 50%;
-    background: rgba(255,255,255,0.9);
+    background: rgba(21,101,192,0.8);
     transform: translate(-50%,-50%);
     transition: transform .1s, width .3s, height .3s;
   }
   .cursor-ring {
     position: fixed; z-index: 9998; pointer-events: none;
     width: 2.4rem; height: 2.4rem; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.5);
+    border: 1.5px solid rgba(21,101,192,0.3);
     transform: translate(-50%,-50%);
     transition: left .18s ease, top .18s ease, width .3s, height .3s, opacity .3s;
   }
@@ -769,19 +770,184 @@
   }
   .bot-send:hover { transform: scale(1.08); }
 
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none; background: none; border: none; cursor: pointer;
+    flex-direction: column; gap: .36rem; padding: .4rem; z-index: 101;
+  }
+  .hamburger span {
+    display: block; width: 1.5rem; height: 2px;
+    background: var(--dark); border-radius: 2px; transition: all .3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+  /* ── MOBILE NAV OVERLAY ── */
+  .nav-mobile {
+    display: none; position: fixed;
+    inset: 0; background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(20px); z-index: 99;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.2rem;
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--dark);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-mobile a:hover { color: var(--gold); }
+  .nav-mobile .nav-mobile-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; background: var(--gold); color: white !important;
+    padding: .8rem 2.2rem; border-radius: 3rem;
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-section {
+    border-top: 1px solid rgba(21,101,192,0.08);
+    border-bottom: 1px solid rgba(21,101,192,0.08);
+    padding: .85rem 0; overflow: hidden; background: white;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; white-space: nowrap;
+    width: max-content; animation: marqueeScroll 28s linear infinite;
+  }
+  .marquee-track span {
+    font-size: .72rem; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .marquee-track .mq-dot { color: var(--gold); font-size: .85rem; }
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── PHILOSOPHIE ── */
+  .philosophie {
+    background: #F8FAFC;
+    border-top: 1px solid rgba(21,101,192,0.07);
+  }
+  .phil-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
+  .phil-blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    font-style: italic; line-height: 1.45;
+    color: var(--dark); margin: 1.5rem 0 2rem;
+  }
+  .phil-blockquote em { color: var(--gold); font-style: normal; }
+  .phil-author {
+    font-size: .78rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .phil-author::before { content: ''; width: 2rem; height: 1px; background: var(--gold); }
+  .phil-points { display: flex; flex-direction: column; gap: 1rem; }
+  .phil-point {
+    padding: 1.4rem 1.6rem;
+    border: 1px solid rgba(21,101,192,0.1);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 .75rem .75rem 0;
+    background: white; transition: all .3s;
+  }
+  .phil-point:hover { transform: translateX(6px); background: rgba(21,101,192,0.03); }
+  .phil-point h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; margin-bottom: .35rem; color: var(--dark);
+  }
+  .phil-point p { color: var(--muted); font-size: .88rem; line-height: 1.65; }
+
+  /* ── TRUST BAND ── */
+  .trust-band {
+    background: var(--dark);
+    padding: 1.3rem 6rem;
+  }
+  .trust-band-inner {
+    display: flex; align-items: center; justify-content: center;
+    gap: 2rem; flex-wrap: wrap;
+  }
+  .trust-item {
+    font-size: .72rem; letter-spacing: .12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.65);
+  }
+  .trust-div {
+    width: 1px; height: 1rem;
+    background: rgba(255,255,255,0.18);
+  }
+
+  /* ── KONTAKT SECTION ── */
+  .kontakt-section { background: white; }
+
+  /* ── FOOTER IMPROVED ── */
+  footer {
+    background: var(--dark); padding: 0; display: block;
+  }
+  .footer-inner {
+    padding: 4rem 6rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .footer-tagline {
+    font-size: .82rem; color: rgba(255,255,255,0.5);
+    line-height: 1.75; margin: .8rem 0; max-width: 28ch;
+  }
+  .footer-address {
+    font-size: .75rem; color: rgba(255,255,255,0.3);
+    margin-top: .5rem; line-height: 1.6;
+  }
+  .footer-col h4 {
+    font-size: .65rem; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col a {
+    display: block; font-size: .82rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none; margin-bottom: .6rem; transition: color .2s;
+  }
+  .footer-col a:hover { color: rgba(255,255,255,0.9); }
+  .footer-bottom-bar {
+    padding: 1.4rem 6rem;
+    background: rgba(0,0,0,0.25);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .7rem; color: rgba(255,255,255,0.3);
+    letter-spacing: .05em;
+  }
+
+  /* ── SCROLL TO TOP ── */
+  .scroll-top {
+    position: fixed; bottom: 6.5rem; right: 2rem; z-index: 200;
+    width: 2.8rem; height: 2.8rem; border-radius: 50%;
+    background: white; border: 1.5px solid rgba(21,101,192,0.2);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: .85rem; color: var(--dark);
+    opacity: 0; transform: translateY(10px);
+    transition: all .3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .scroll-top.visible { opacity: 1; transform: translateY(0); }
+  .scroll-top:hover { background: var(--gold); color: white; border-color: var(--gold); }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
     nav { padding: 1.2rem 2rem; }
     nav ul { display: none; }
+    .hamburger { display: flex; }
     .hero { grid-template-columns: 1fr; }
     .hero-left { padding: 7rem 2rem 3rem; }
     .hero-right { min-height: 50vw; }
     section { padding: 5rem 2rem; }
     .pillars-grid, .karriere-grid { grid-template-columns: 1fr; }
     .about { grid-template-columns: 1fr; gap: 3rem; }
+    .phil-grid { grid-template-columns: 1fr; gap: 3rem; }
     .form-row { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 2rem; }
-    .footer-links { justify-content: center; }
+    .trust-band { padding: 1.3rem 2rem; }
+    .footer-inner { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 2rem; }
+    .footer-bottom-bar { flex-direction: column; gap: .8rem; padding: 1.2rem 2rem; text-align: center; }
   }
 </style>
 </head>
@@ -796,9 +962,21 @@
     <li><a href="#leistungen">Leistungen</a></li>
     <li><a href="#ueber-uns">Über uns</a></li>
     <li><a href="#karriere">Karriere</a></li>
-    <li><a href="#berater" class="nav-cta">Gespräch anfragen</a></li>
+    <li><a href="#kontakt" class="nav-cta">Gespräch anfragen</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE NAV -->
+<div class="nav-mobile" id="mobileNav">
+  <a href="#leistungen" onclick="toggleMobileNav()">Leistungen</a>
+  <a href="#ueber-uns" onclick="toggleMobileNav()">Über uns</a>
+  <a href="#karriere" onclick="toggleMobileNav()">Karriere</a>
+  <a href="#berater" onclick="toggleMobileNav()">Team</a>
+  <a href="#kontakt" onclick="toggleMobileNav()" class="nav-mobile-cta">Gespräch anfragen</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -855,6 +1033,32 @@
     </div>
   </div>
 </section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span>Altersvorsorge</span><span class="mq-dot">✦</span>
+    <span>Vermögensaufbau</span><span class="mq-dot">✦</span>
+    <span>Berufsunfähigkeit</span><span class="mq-dot">✦</span>
+    <span>Baufinanzierung</span><span class="mq-dot">✦</span>
+    <span>Betriebliche Altersvorsorge</span><span class="mq-dot">✦</span>
+    <span>Kostenoptimierung</span><span class="mq-dot">✦</span>
+    <span>Familienabsicherung</span><span class="mq-dot">✦</span>
+    <span>Immobilien</span><span class="mq-dot">✦</span>
+    <span>ETF & Kapitalmarkt</span><span class="mq-dot">✦</span>
+    <span>Gewerbeberatung</span><span class="mq-dot">✦</span>
+    <span>Altersvorsorge</span><span class="mq-dot">✦</span>
+    <span>Vermögensaufbau</span><span class="mq-dot">✦</span>
+    <span>Berufsunfähigkeit</span><span class="mq-dot">✦</span>
+    <span>Baufinanzierung</span><span class="mq-dot">✦</span>
+    <span>Betriebliche Altersvorsorge</span><span class="mq-dot">✦</span>
+    <span>Kostenoptimierung</span><span class="mq-dot">✦</span>
+    <span>Familienabsicherung</span><span class="mq-dot">✦</span>
+    <span>Immobilien</span><span class="mq-dot">✦</span>
+    <span>ETF & Kapitalmarkt</span><span class="mq-dot">✦</span>
+    <span>Gewerbeberatung</span><span class="mq-dot">✦</span>
+  </div>
+</div>
 
 <!-- PILLARS -->
 <section class="pillars" id="leistungen">
@@ -914,6 +1118,33 @@
         <span class="quote-mark">"</span>
         <div class="quote-text">Finanzberatung muss sich nicht anfühlen wie ein Arztbesuch. Sie kann sich anfühlen wie ein ehrliches Gespräch mit jemandem, der dir wirklich zuhört.</div>
         <div class="quote-author">Florian Finger · Gründer, Klarvest</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHIE -->
+<section class="philosophie" id="philosophie">
+  <div class="phil-grid">
+    <div class="fade-up">
+      <div class="section-label">Unsere Philosophie</div>
+      <blockquote class="phil-blockquote">
+        "Finanzberatung muss sich nicht anfühlen wie ein Arztbesuch. Sie kann sich anfühlen wie ein ehrliches Gespräch mit jemandem, dem du <em>wirklich vertrauen</em> kannst."
+      </blockquote>
+      <div class="phil-author">Florian Füngers · Gründer, Klarvest</div>
+    </div>
+    <div class="phil-points">
+      <div class="phil-point fade-up">
+        <h4>Keine Produkte — Lösungen</h4>
+        <p>Wir starten mit deinen Zielen, nicht mit unserem Produktkatalog. Das Ergebnis: Verträge, die wirklich passen — und nichts, was du nicht brauchst.</p>
+      </div>
+      <div class="phil-point fade-up">
+        <h4>Transparenz ohne Wenn und Aber</h4>
+        <p>Du weißt immer, was warum empfohlen wird. Keine versteckten Provisionen, keine Überraschungen. Kein Blatt vor den Mund.</p>
+      </div>
+      <div class="phil-point fade-up">
+        <h4>Langfristige Partnerschaft</h4>
+        <p>Einmal beraten und vergessen gibt es bei uns nicht. Wir begleiten dich aktiv durch jede Lebensphase — vom Berufsstart bis zur Rente.</p>
       </div>
     </div>
   </div>
@@ -1283,16 +1514,112 @@
 
 
 
+<!-- TRUST BAND -->
+<div class="trust-band">
+  <div class="trust-band-inner">
+    <span class="trust-item">✓ §34d & §34f GewO zugelassen</span>
+    <span class="trust-div"></span>
+    <span class="trust-item">✓ IDD-zertifiziert</span>
+    <span class="trust-div"></span>
+    <span class="trust-item">✓ 200+ Produktpartner</span>
+    <span class="trust-div"></span>
+    <span class="trust-item">✓ ProvenExpert verifiziert</span>
+    <span class="trust-div"></span>
+    <span class="trust-item">✓ Telis Finanz AG</span>
+  </div>
+</div>
+
+<!-- KONTAKT -->
+<section class="kontakt-section" id="kontakt">
+  <div class="contact-wrap fade-up">
+    <div class="section-label">Kontakt</div>
+    <h2>Lass uns sprechen.</h2>
+    <p>Kein Druck. Kein Skript. Nur ein ehrliches Gespräch über deine finanzielle Situation — kostenlos und unverbindlich.</p>
+    <form class="contact-form" id="contactForm" onsubmit="submitContactForm(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cName">Name</label>
+          <input type="text" id="cName" placeholder="Max Mustermann" required>
+        </div>
+        <div class="form-group">
+          <label for="cEmail">E-Mail</label>
+          <input type="email" id="cEmail" placeholder="max@beispiel.de" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cPhone">Telefon (optional)</label>
+          <input type="tel" id="cPhone" placeholder="+49 ...">
+        </div>
+        <div class="form-group">
+          <label for="cTopic">Thema</label>
+          <select id="cTopic">
+            <option>Altersvorsorge & Rente</option>
+            <option>Vermögensaufbau</option>
+            <option>Absicherung & Familie</option>
+            <option>Baufinanzierung & Immobilien</option>
+            <option>Berufsunfähigkeit</option>
+            <option>Gewerbe & Selbstständige</option>
+            <option>Karriere bei Klarvest</option>
+            <option>Bestandscheck meiner Verträge</option>
+            <option>Sonstiges</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cMessage">Nachricht (optional)</label>
+        <textarea id="cMessage" placeholder="Was beschäftigt dich? Was möchtest du erreichen?"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Nachricht senden →</button>
+    </form>
+    <div id="contactSuccess" style="display:none;margin-top:2rem;text-align:center;padding:2.5rem;background:#E8F0FE;border-radius:1.2rem;">
+      <div style="font-size:2.2rem;margin-bottom:.8rem">🎉</div>
+      <strong style="color:#1565C0;font-family:'Playfair Display',serif;font-size:1.2rem;">Nachricht erhalten!</strong>
+      <p style="color:var(--muted);margin-top:.6rem;font-size:.92rem;line-height:1.6">Wir melden uns innerhalb von 24 Stunden persönlich bei dir.</p>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Klar<span>vest</span></div>
-  <div class="footer-links">
-    <a href="#">Impressum</a>
-    <a href="#">Datenschutz</a>
-    <a href="#">Erstinformation</a>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Klar<span>vest</span></div>
+      <p class="footer-tagline">Ganzheitliche Finanzberatung — unabhängig, transparent, menschlich. Unter dem Dach der Telis Finanz AG.</p>
+      <p class="footer-address">Alte Landstr. 15 · 22941 Bargteheide<br>+49 162 5733340</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#philosophie">Philosophie</a>
+      <a href="#karriere">Karriere</a>
+      <a href="#berater">Team</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <div class="footer-col">
+      <h4>Rechtliches</h4>
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+      <a href="#">Erstinformation</a>
+      <a href="#">Beschwerdemanagement</a>
+    </div>
+    <div class="footer-col">
+      <h4>Direkt erreichen</h4>
+      <a href="tel:+491625733340">+49 162 5733340</a>
+      <a href="mailto:florian.fuengers@telis-finanz.de">florian.fuengers@<br>telis-finanz.de</a>
+      <a href="https://www.provenexpert.com/florian-fuengers-telis-finanz/" target="_blank">ProvenExpert →</a>
+      <a href="https://calendly.com/florian-fuengers/kennenlerngespraech" target="_blank">Termin buchen →</a>
+    </div>
   </div>
-  <div>© 2025 Klarvest · Ein Betrieb der Telis Finanz AG</div>
+  <div class="footer-bottom-bar">
+    <span>© 2025 Klarvest · Ein Betrieb der Telis Finanz AG · Alte Landstr. 15, 22941 Bargteheide</span>
+    <span>Zulassung: §34d & §34f GewO</span>
+  </div>
 </footer>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Nach oben">↑</button>
 
 <!-- CHATBOT -->
 <button class="bot-trigger" onclick="toggleBot()">💬</button>
@@ -1532,6 +1859,41 @@ function sendBot() {
   }, 700);
 
   messages.scrollTop = messages.scrollHeight;
+}
+
+// ── MOBILE NAV ──
+function toggleMobileNav() {
+  const nav = document.getElementById('mobileNav');
+  const btn = document.getElementById('hamburger');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+  document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+}
+
+// ── SCROLL TO TOP ──
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ── CONTACT FORM ──
+function submitContactForm(e) {
+  e.preventDefault();
+  const name  = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const topic = document.getElementById('cTopic').value;
+  const msg   = document.getElementById('cMessage').value.trim();
+  const subject = encodeURIComponent('Klarvest Anfrage: ' + topic);
+  const body    = encodeURIComponent(
+    'Name: ' + name + '\nE-Mail: ' + email +
+    '\nTelefon: ' + (phone || 'nicht angegeben') +
+    '\nThema: ' + topic +
+    '\n\nNachricht:\n' + (msg || '(keine)')
+  );
+  window.location.href = 'mailto:florian.fuengers@telis-finanz.de?subject=' + subject + '&body=' + body;
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('contactSuccess').style.display = 'block';
 }
 </script>
 </body>
